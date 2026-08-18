@@ -1,0 +1,769 @@
+.html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Inter", Arial, sans-serif;
+    color: #17253a;
+
+    background:
+        radial-gradient(
+            circle 950px at -5% 30%,
+            rgba(73, 169, 226, 0.38) 0%,
+            rgba(73, 169, 226, 0.16) 42%,
+            transparent 78%
+        ),
+        radial-gradient(
+            circle 1050px at 105% 75%,
+            rgba(31, 78, 121, 0.30) 0%,
+            rgba(74, 144, 226, 0.14) 45%,
+            transparent 80%
+        ),
+        #f5fbff;
+}
+
+
+/* =========================
+   ВЕРХНЯЯ ПАНЕЛЬ
+   ========================= */
+
+.topbar {
+    width: 90%;
+    max-width: 1250px;
+
+    margin: 20px auto 0;
+    padding: 18px 28px;
+
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #67bee6 0%,
+        #438fdf 50%,
+        #194e87 100%
+    );
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 12px 28px rgba(31, 78, 121, 0.18);
+}
+
+
+.uppermenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+/* ЛОГО */
+
+.logo {
+    justify-self: start;
+
+    width: 175px;
+
+    padding: 14px 18px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+
+    border-radius: 22px;
+}
+
+
+/* СОЦСЕТИ */
+
+.socials {
+    display: flex;
+
+    justify-self: center;
+
+    gap: 12px;
+
+    font-size: 30px;
+}
+
+
+.socials a {
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    color: white;
+    text-decoration: none;
+
+    background-color: rgba(255, 255, 255, 0.16);
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+.socials a:hover {
+    transform: translateY(-3px);
+
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+
+/* ТЕЛЕФОНЫ */
+
+.phones {
+    justify-self: end;
+
+    padding: 10px 17px;
+
+    text-align: right;
+
+    background-color: rgba(255, 255, 255, 0.15);
+
+    border-radius: 20px;
+}
+
+
+.phones p {
+    margin: 6px 0;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   НАВИГАЦИЯ
+   ========================= */
+
+.nav {
+    width: 86%;
+    max-width: 1170px;
+
+    margin: 0 auto 35px;
+    padding: 18px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 18px;
+
+    background-color: rgba(255, 255, 255, 0.82);
+
+    border-radius: 0 0 24px 24px;
+
+    box-shadow:
+        0 8px 22px rgba(31, 78, 121, 0.08);
+}
+
+
+.nav a {
+    color: #174c86;
+
+    text-decoration: none;
+
+    font-size: 17px;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.nav a:hover {
+    color: #4a90e2;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   СЛАЙДЕР
+   ========================= */
+
+.hero {
+    position: relative;
+
+    width: 80%;
+    max-width: 1100px;
+
+    margin: 30px auto 65px;
+}
+
+
+.hero-image {
+    display: block;
+
+    width: 100%;
+    height: 430px;
+
+    object-fit: cover;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 14px 35px rgba(31, 78, 121, 0.14);
+
+    opacity: 1;
+    transform: translateX(0);
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+}
+
+
+.hero-image.is-fading-next {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+
+.hero-image.is-fading-prev {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+
+/* КНОПКИ СЛАЙДЕРА */
+
+.slider-btn {
+    position: absolute;
+
+    top: 50%;
+    z-index: 2;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    color: #1f4e79;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background-color: rgba(255, 255, 255, 0.94);
+
+    box-shadow:
+        0 7px 18px rgba(31, 78, 121, 0.18);
+
+    transform: translateY(-50%);
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.slider-btn:hover {
+    transform: translateY(-50%) scale(1.08);
+
+    background-color: white;
+
+    box-shadow:
+        0 10px 24px rgba(31, 78, 121, 0.22);
+}
+
+
+.prev {
+    left: 22px;
+}
+
+
+.next {
+    right: 22px;
+}
+
+
+.slider-btn.is-pressed {
+    animation: sliderPress 0.24s ease-out;
+}
+
+
+@keyframes sliderPress {
+
+    0% {
+        transform: translateY(-50%) scale(1);
+    }
+
+    45% {
+        transform: translateY(-50%) scale(0.94);
+        background-color: #dcefff;
+    }
+
+    100% {
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+
+/* =========================
+   О ЦЕНТРЕ
+   ========================= */
+
+.about {
+    width: 80%;
+    max-width: 1100px;
+
+    margin: 0 auto 90px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 55px;
+}
+
+
+/* Здесь у тебя раньше была ошибка:
+   font-weight: 50%;
+   должно быть width: 50%;
+*/
+
+.about-image {
+    width: 50%;
+}
+
+
+.about-image img {
+    display: block;
+
+    width: 100%;
+    height: 380px;
+
+    object-fit: cover;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 14px 30px rgba(31, 78, 121, 0.12);
+}
+
+
+.about-text {
+    width: 50%;
+
+    text-align: left;
+}
+
+
+.about-text h2 {
+    margin: 0 0 18px;
+
+    color: #174c86;
+
+    font-size: 38px;
+}
+
+
+.about-text p {
+    margin-bottom: 26px;
+
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* КНОПКА ПОДРОБНЕЕ */
+
+.about-button {
+    display: inline-block;
+
+    padding: 13px 24px;
+
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(
+        90deg,
+        #4a90e2,
+        #62b3ed
+    );
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 18px rgba(74, 144, 226, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.about-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(74, 144, 226, 0.34);
+}
+
+
+/* =========================
+   ПРЕИМУЩЕСТВА
+   ========================= */
+
+.advantages {
+    width: 85%;
+    max-width: 1180px;
+
+    margin: 0 auto 100px;
+
+    text-align: center;
+}
+
+
+.advantages h2 {
+    margin-bottom: 45px;
+
+    color: #174c86;
+
+    font-size: 38px;
+}
+
+
+.advantages-list {
+    display: flex;
+
+    gap: 28px;
+}
+
+
+.advantage-card {
+    flex: 1;
+
+    min-height: 220px;
+
+    padding: 30px;
+
+    text-align: left;
+
+    background-color: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(74, 144, 226, 0.16);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 35px rgba(31, 78, 121, 0.16),
+        0 3px 10px rgba(31, 78, 121, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+.advantage-card:hover {
+    transform: translateY(-8px);
+
+    background-color: white;
+
+    box-shadow:
+        0 22px 45px rgba(31, 78, 121, 0.23),
+        0 4px 12px rgba(31, 78, 121, 0.10);
+}
+
+
+.advantage-card h3 {
+    margin-top: 0;
+
+    color: #174c86;
+
+    font-size: 22px;
+}
+
+
+.advantage-card p {
+    margin-bottom: 0;
+
+    color: #405064;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   АДАПТИВ
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .uppermenu {
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+    }
+
+
+    .logo,
+    .socials,
+    .phones {
+        justify-self: center;
+    }
+
+
+    .phones {
+        text-align: center;
+    }
+
+
+    .nav {
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    .hero {
+        width: 90%;
+    }
+
+
+    .hero-image {
+        height: 330px;
+    }
+
+
+    .about {
+        width: 90%;
+
+        flex-direction: column;
+    }
+
+
+    .about-image,
+    .about-text {
+        width: 100%;
+    }
+
+
+    .about-text {
+        text-align: center;
+    }
+
+
+    .advantages {
+        width: 90%;
+        max-width: 1180px;
+
+        margin: 0 auto 30px;
+    }
+
+
+    .advantages-list {
+        flex-direction: column;
+    }
+}
+
+.advantage-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        135deg,
+        #62b3ed,
+        #367fd8
+    );
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 8px 18px rgba(74, 144, 226, 0.28);
+}
+
+.advantage-card h3 {
+    color: #174c86;
+    font-size: 22px;
+
+    margin-top: 0;
+    margin-bottom: 18px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 2px solid rgba(74, 144, 226, 0.45);
+}
+
+.services {
+    width: 85%;
+    max-width: 1180px;
+
+    margin: 0 auto 100px;
+}
+
+.services h2 {
+    margin-top: 0;
+    margin-bottom: 35px;
+
+    text-align: center;
+    color: #174c86;
+    font-size: 38px;
+}
+
+.services-list {
+    display: flex;
+    gap: 50px;
+}
+
+.service-card img {
+    width: 270px;
+    height: 200px;
+    border-radius: 30px;
+}
+
+.service-card {
+    background: linear-gradient(
+        135deg,
+        #62b3ed,
+        #367fd8
+    );
+
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    background-color: #4a90e2;
+    border-radius: 30px;
+
+    font-size: 20px;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.service-card a {
+    text-decoration: none;
+    color: white;
+}
+
+.service-card:has(a:hover) {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(31, 78, 121, 0.411);
+}
+
+.service-card-inner {
+    height: 100%;
+    padding: 15px;
+    border-radius: 18px;
+    text-align: center;
+
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+
+    width: 85%;
+    max-width: 1180px;
+
+    margin: 70px auto 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #67bee6 0%,
+        #438fdf 50%,
+        #194e87 100%
+    );
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 12px 28px rgba(31, 78, 121, 0.18);
+
+    overflow: hidden;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 40px;
+
+    width: 100%;
+
+    padding: 30px 35px;
+}
+
+.footer-block {
+    flex: 1;
+    text-align: center;
+}
+
+.footer-block h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+
+    color: white;
+}
+
+.footer-block p {
+    color: rgba(255, 255, 255, 0.8);
+
+    line-height: 1.5;
+}
+
+.footer-block a {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    text-decoration: none;
+}
+
+.footer-block a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    width: 100%;
+
+    text-align: center;
+
+    padding: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
